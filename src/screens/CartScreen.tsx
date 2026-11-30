@@ -1,7 +1,8 @@
 ﻿import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { productImages } from '../data/productImages';
 import { useCart } from '../context/CartContext';
 import CustomButton from '../components/CustomButton';
 import ScreenHeader from '../components/ScreenHeader';
@@ -28,7 +29,7 @@ export default function CartScreen({ navigation }: any) {
             {items.map(item => (
               <View key={item.product.id} style={styles.card}>
                 <View style={styles.image}>
-                  <Ionicons name="image-outline" size={35} color="#A9C8F5" />
+                  <Image source={productImages[item.product.name]} style={{ width: "100%", height: "100%", borderRadius: 10 }} resizeMode="cover" />
                 </View>
 
                 <View style={{ flex: 1 }}>
@@ -86,3 +87,4 @@ const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30 },
   title: { fontSize: 25, fontWeight: 'bold', color: COLORS.text, marginTop: 25 },
 });
+

@@ -1,6 +1,6 @@
 ﻿import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
+import { productImages } from '../data/productImages';
 import { COLORS } from '../theme/colors';
 import { Product } from '../types';
 
@@ -13,7 +13,7 @@ export default function ProductCard({ product, onPress }: Props) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
       <View style={styles.image}>
-        <Ionicons name="image-outline" size={35} color="#A9C8F5" />
+        <Image source={productImages[product.name]} style={{ width: "100%", height: "100%", borderRadius: 10 }} resizeMode="cover" />
       </View>
       <Text style={styles.name}>{product.name}</Text>
       <Text style={styles.category}>{product.category}</Text>
@@ -53,3 +53,4 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 });
+

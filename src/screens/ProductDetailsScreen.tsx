@@ -1,8 +1,9 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
 import { products } from '../data/products';
+import { productImages } from '../data/productImages';
 import { useCart } from '../context/CartContext';
 import CustomButton from '../components/CustomButton';
 import ScreenHeader from '../components/ScreenHeader';
@@ -32,7 +33,7 @@ export default function ProductDetailsScreen({ navigation, route }: any) {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.image}>
-          <Ionicons name="image-outline" size={90} color="#A9C8F5" />
+          <Image source={productImages[product.name]} style={{ width: "100%", height: "100%", borderRadius: 15 }} resizeMode="contain" />
 
           <TouchableOpacity
             style={styles.favorite}
@@ -127,3 +128,4 @@ const styles = StyleSheet.create({
   total: { fontSize: 20, fontWeight: 'bold', color: COLORS.text, marginBottom: 15 },
   success: { color: COLORS.success, textAlign: 'center', marginVertical: 12 },
 });
+

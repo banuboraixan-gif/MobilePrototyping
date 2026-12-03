@@ -1,5 +1,5 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView , Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
 import { useAuth } from '../context/AuthContext';
@@ -31,7 +31,7 @@ export default function ProfileScreen({ navigation }: any) {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.avatar}>
-          <Ionicons name="person" size={55} color="#A9C8F5" />
+          <Image source={require("../../assets/images/emma.jpg")} style={{ width: "100%", height: "100%", borderRadius: 100 }} resizeMode="cover" />
         </View>
 
         <Text style={styles.name}>{user?.name || 'User'}</Text>
@@ -61,3 +61,4 @@ const styles = StyleSheet.create({
   heading: { fontSize: 19, fontWeight: '600', color: COLORS.text, marginTop: 35, marginBottom: 20 },
   message: { textAlign: 'center', marginVertical: 15 },
 });
+

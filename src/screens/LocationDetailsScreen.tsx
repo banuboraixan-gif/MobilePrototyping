@@ -1,7 +1,8 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { placeImages } from '../data/screenImages';
 import CustomButton from '../components/CustomButton';
 import ScreenHeader from '../components/ScreenHeader';
 
@@ -21,7 +22,7 @@ export default function LocationDetailsScreen({ navigation, route }: any) {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.image}>
-          <Ionicons name="image-outline" size={85} color="#A9C8F5" />
+          <Image source={placeImages[place.name] || placeImages["Central Park"]} style={{ width: "100%", height: "100%", borderRadius: 15 }} resizeMode="cover" />
 
           <TouchableOpacity style={styles.favorite} onPress={() => setSaved(!saved)}>
             <Ionicons name={saved ? 'heart' : 'heart-outline'} size={25} color={saved ? COLORS.error : COLORS.primary} />
@@ -73,3 +74,4 @@ const styles = StyleSheet.create({
   info: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 18, borderRadius: 12, backgroundColor: COLORS.secondary, marginVertical: 25 },
   infoText: { flex: 1, fontSize: 13, color: COLORS.textSecondary, lineHeight: 20 },
 });
+

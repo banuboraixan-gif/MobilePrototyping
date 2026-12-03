@@ -1,6 +1,6 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { screenImages } from '../../data/screenImages';
 import { COLORS } from '../../theme/colors';
 import CustomButton from '../../components/CustomButton';
 import CustomInput from '../../components/CustomInput';
@@ -25,7 +25,7 @@ export default function LoginScreen({ navigation }: any) {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.image}>
-        <Ionicons name="image-outline" size={55} color="#A9C8F5" />
+        <Image source={screenImages.login} style={{ width: "100%", height: "100%", borderRadius: 10 }} resizeMode="cover" />
       </View>
 
       <Text style={styles.title}>Welcome!</Text>
@@ -105,3 +105,4 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 });
+

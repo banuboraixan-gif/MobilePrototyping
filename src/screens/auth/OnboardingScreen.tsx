@@ -1,6 +1,6 @@
 ﻿import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, Image } from 'react-native';
+import { screenImages } from '../../data/screenImages';
 import { COLORS } from '../../theme/colors';
 import CustomButton from '../../components/CustomButton';
 
@@ -8,7 +8,7 @@ export default function OnboardingScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
       <View style={styles.image}>
-        <Ionicons name="image-outline" size={65} color="#A9C8F5" />
+        <Image source={screenImages.onboarding} style={{ width: "100%", height: "100%", borderRadius: 12 }} resizeMode="cover" />
       </View>
 
       <View style={styles.dots}>
@@ -78,3 +78,4 @@ const styles = StyleSheet.create({
     marginVertical: 18,
   },
 });
+

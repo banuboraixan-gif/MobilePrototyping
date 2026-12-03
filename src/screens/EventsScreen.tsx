@@ -1,7 +1,8 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { eventImages } from '../data/screenImages';
 import ScreenHeader from '../components/ScreenHeader';
 
 const events = [
@@ -40,7 +41,7 @@ export default function EventsScreen({ navigation }: any) {
         {filtered.map(event => (
           <View key={event.id} style={styles.card}>
             <View style={styles.image}>
-              <Ionicons name="calendar-outline" size={55} color="#A9C8F5" />
+              <Image source={eventImages[event.id]} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
             </View>
 
             <View style={styles.info}>
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
   active: { backgroundColor: COLORS.primary },
   tagText: { fontSize: 12, color: COLORS.text },
   card: { borderWidth: 1, borderColor: COLORS.border, borderRadius: 15, overflow: 'hidden', marginBottom: 20 },
-  image: { height: 150, backgroundColor: COLORS.placeholder, alignItems: 'center', justifyContent: 'center' },
+  image: { height: 220, backgroundColor: COLORS.placeholder, alignItems: 'center', justifyContent: 'center' },
   info: { padding: 18 },
   category: { color: COLORS.primary, fontSize: 12, fontWeight: '600' },
   name: { fontSize: 21, fontWeight: 'bold', color: COLORS.text, marginVertical: 10 },
@@ -90,3 +91,4 @@ const styles = StyleSheet.create({
   joined: { backgroundColor: COLORS.secondary },
   buttonText: { textAlign: 'center', color: COLORS.white, fontWeight: '600' },
 });
+

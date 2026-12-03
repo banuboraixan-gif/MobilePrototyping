@@ -1,7 +1,8 @@
 ﻿import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { avatarImages } from '../data/screenImages';
 import { Chat } from '../types';
 
 interface Props {
@@ -13,7 +14,7 @@ export default function ChatItem({ chat, onPress }: Props) {
   return (
     <TouchableOpacity style={styles.row} onPress={onPress}>
       <View style={styles.avatar}>
-        <Ionicons name="person" size={24} color="#A9C8F5" />
+        {avatarImages[chat.name] ? <Image source={avatarImages[chat.name]} style={{ width: 50, height: 50, borderRadius: 25 }} resizeMode="cover" /> : <Ionicons name="person" size={24} color="#A9C8F5" />}
       </View>
       <View style={styles.content}>
         <Text style={styles.name}>{chat.name}</Text>
@@ -85,3 +86,4 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
 });
+

@@ -1,7 +1,8 @@
 ﻿import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, Linking } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme/colors';
+import { placeImages } from '../data/screenImages';
 import ScreenHeader from '../components/ScreenHeader';
 import CustomInput from '../components/CustomInput';
 
@@ -48,12 +49,12 @@ export default function MapScreen({ navigation }: any) {
           </View>
         </View>
 
-        <Text style={styles.heading}>Nearby places</Text>
+        <TouchableOpacity style={{ backgroundColor: COLORS.primary, padding: 15, borderRadius: 10, marginTop: 10 }} onPress={() => Linking.openURL("https://www.google.com/maps/search/?api=1&query=Almaty,Kazakhstan")}><Text style={{ color: "white", textAlign: "center", fontWeight: "600" }}>Open real map</Text></TouchableOpacity><Text style={styles.heading}>Nearby places</Text>
 
         {filtered.map(place => (
           <TouchableOpacity key={place.id} style={styles.card} onPress={() => navigation.navigate('LocationDetails', { place })}>
             <View style={styles.icon}>
-              <Ionicons name="location-outline" size={28} color={COLORS.primary} />
+              <Image source={placeImages[place.name]} style={{ width: 65, height: 65, borderRadius: 10 }} resizeMode="cover" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.name}>{place.name}</Text>
@@ -82,7 +83,9 @@ const styles = StyleSheet.create({
   mapText: { fontSize: 11, color: COLORS.textSecondary },
   heading: { fontSize: 22, fontWeight: 'bold', color: COLORS.text, marginVertical: 15 },
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 15, borderRadius: 12, backgroundColor: COLORS.surface, marginBottom: 12 },
-  icon: { width: 48, height: 48, borderRadius: 10, backgroundColor: COLORS.secondary, alignItems: 'center', justifyContent: 'center' },
+  icon: { width: 65, height: 65, borderRadius: 10, backgroundColor: COLORS.secondary, alignItems: 'center', justifyContent: 'center' },
   name: { fontSize: 16, fontWeight: '600', color: COLORS.text },
   description: { fontSize: 12, color: COLORS.textSecondary, marginTop: 6 },
 });
+
+
